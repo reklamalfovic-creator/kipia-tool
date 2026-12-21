@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101713">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="КИПиА Tool">
+<title>КИПиА Tool</title>
+<style>
+:root{--bg:#0b100e;--panel:#151d19;--panel2:#1b2620;--text:#eef6ef;--muted:#91a398;--green:#65e69a;--orange:#ffb454;--line:#29372e}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);min-height:100vh}
+.wrap{max-width:720px;margin:auto;padding:18px 16px 35px}.top{display:flex;align-items:center;gap:12px;margin:6px 0 20px}.logo{width:46px;height:46px;border-radius:14px;background:#1e3a2a;display:grid;place-items:center;color:var(--green);font-size:23px}.brand{font-size:12px;letter-spacing:1.6px;color:var(--green);font-weight:800}.heading{font-size:25px;font-weight:800;margin-top:3px}.version{margin-left:auto;color:var(--muted);font-size:12px}
+.hero{background:linear-gradient(135deg,#18251d,#111814);border:1px solid var(--line);border-radius:20px;padding:18px;margin-bottom:16px}.hero p{margin:8px 0 0;color:var(--muted);font-size:14px;line-height:1.45}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:14px 0 16px}.tab{border:1px solid var(--line);background:var(--panel);color:var(--muted);padding:11px 5px;border-radius:12px;font-size:12px;font-weight:700}.tab.active{background:#234331;border-color:#3e7954;color:var(--green)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:17px;margin-bottom:13px}.card h2{font-size:17px;margin:0 0 14px}.field{margin:11px 0}.field label{display:block;color:var(--muted);font-size:12px;margin-bottom:7px}.field input,.field select{width:100%;border:1px solid #34463a;background:#0d1410;color:var(--text);border-radius:11px;padding:13px;font-size:17px;outline:none}.field input:focus{border-color:var(--green)}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.result{background:#10251a;border:1px solid #2e5b3e;border-radius:14px;padding:15px;margin-top:14px}.result .label{font-size:11px;color:#a6c5b0;text-transform:uppercase;letter-spacing:1px}.result .value{font-size:27px;font-weight:800;color:var(--green);margin-top:5px;overflow-wrap:anywhere}.small{color:var(--muted);font-size:12px;line-height:1.5;margin-top:10px}.button{width:100%;padding:13px;border:0;border-radius:12px;background:var(--green);color:#082012;font-size:15px;font-weight:800;margin-top:8px}.hidden{display:none}.links{display:grid;grid-template-columns:1fr 1fr;gap:9px}.quick{padding:14px;border:1px solid var(--line);background:var(--panel2);border-radius:13px;color:var(--text);text-align:left}.quick b{display:block;margin-bottom:5px}.quick span{font-size:12px;color:var(--muted)}footer{text-align:center;color:#607267;font-size:11px;padding:15px}
+@media(min-width:560px){.tabs{grid-template-columns:repeat(4,1fr)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top"><div class="logo">⌁</div><div><div class="brand">ENGINEERING TOOLKIT</div><div class="heading">КИПиА Tool</div></div><div class="version">v1.0</div></header>
+<section class="hero"><strong>Инженерные расчёты под рукой</strong><p>Быстрые калькуляторы сигналов, электрических параметров и температурных датчиков. Работает локально в браузере.</p></section>
+<div class="tabs">
+<button class="tab active" data-tab="loop">4–20 мА</button><button class="tab" data-tab="volt">0–10 В</button><button class="tab" data-tab="ohm">Закон Ома</button><button class="tab" data-tab="pt">Pt100</button>
+</div>
+<section id="loop" class="tool card">
+<h2>Пересчёт токового сигнала</h2>
+<div class="field"><label>Токовый сигнал, мА</label><input id="ma" type="number" step="any" value="12"></div>
+<div class="grid"><div class="field"><label>Нижний диапазон</label><input id="lowl" type="number" value="0"></div><div class="field"><label>Верхний диапазон</label><input id="highl" type="number" value="100"></div></div>
+<div class="result"><div class="label">Значение процесса</div><div class="value" id="rloop">50.00</div></div>
+<div class="small">Формула: PV = LRV + (мА − 4) / 16 × (URV − LRV). Например, 12 мА при диапазоне 0–100 соответствует 50%.</div>
+</section>
+<section id="volt" class="tool card hidden">
+<h2>Пересчёт сигнала напряжения</h2>
+<div class="field"><label>Напряжение, В</label><input id="v" type="number" step="any" value="5"></div>
+<div class="grid"><div class="field"><label>Нижний диапазон</label><input id="lowv" type="number" value="0"></div><div class="field"><label>Верхний диапазон</label><input id="highv" type="number" value="100"></div></div>
+<div class="result"><div class="label">Значение процесса</div><div class="value" id="rvolt">50.00</div></div>
+<div class="small">Стандартный масштаб 0–10 В: PV = LRV + U / 10 × (URV − LRV).</div>
+</section>
+<section id="ohm" class="tool card hidden">
+<h2>Закон Ома и мощность</h2>
+<div class="small">Введи любые две величины — третья и мощность рассчитаются автоматически.</div>
+<div class="field"><label>Напряжение U, В</label><input id="u" type="number" step="any" placeholder="Например, 24"></div>
+<div class="field"><label>Ток I, А</label><input id="i" type="number" step="any" placeholder="Например, 0.5"></div>
+<div class="field"><label>Сопротивление R, Ом</label><input id="r" type="number" step="any" placeholder="Например, 48"></div>
+<div class="result"><div class="label">Расчёт</div><div class="value" id="rohm">Введи любые две величины</div><div class="small" id="power">Мощность: —</div></div>
+</section>
+<section id="pt" class="tool card hidden">
+<h2>Pt100 — ориентировочный пересчёт</h2>
+<div class="field"><label>Сопротивление, Ом</label><input id="ohms" type="number" step="any" value="100"></div>
+<div class="result"><div class="label">Температура</div><div class="value" id="rpt">0.00 °C</div></div>
+<div class="small">Упрощённая линейная модель: T ≈ (R − 100) / 0,385. Пригодна только для приблизительной оценки около 0…100 °C; точный расчёт требует формулы IEC 60751 и учёта схемы подключения.</div>
+</section>
+<section class="card"><h2>Быстрые справочные значения</h2><div class="links">
+<button class="quick" onclick="setLoop(4)"><b>4 мА</b><span>0% диапазона</span></button>
+<button class="quick" onclick="setLoop(12)"><b>12 мА</b><span>50% диапазона</span></button>
+<button class="quick" onclick="setLoop(20)"><b>20 мА</b><span>100% диапазона</span></button>
+<button class="quick" onclick="setPt(138.5)"><b>138,5 Ом</b><span>Pt100 ≈ 100 °C</span></button>
+</div></section>
+<footer>КИПиА Tool • Справочные расчёты. Проверяй диапазоны и условия измерения перед работой.</footer>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+function val(id){let x=parseFloat($(id).value);return Number.isFinite(x)?x:null}
+function out(id,x,s=''){ $(id).textContent=(x===null||!Number.isFinite(x))?'Проверь ввод':x.toFixed(2)+s }
+function calcLoop(){let m=val('ma'),a=val('lowl'),b=val('highl');out('rloop',m===null||a===null||b===null||b===a?null:a+(m-4)/16*(b-a))}
+function calcVolt(){let v=val('v'),a=val('lowv'),b=val('highv');out('rvolt',v===null||a===null||b===null||b===a?null:a+v/10*(b-a))}
+function calcOhm(){let u=val('u'),i=val('i'),r=val('r'),msg='';if(u!==null&&i!==null&&i!==0)msg='R = '+(u/i).toFixed(3)+' Ом';else if(u!==null&&r!==null&&r!==0)msg='I = '+(u/r).toFixed(4)+' А';else if(i!==null&&r!==null)msg='U = '+(i*r).toFixed(3)+' В';else msg='Введи любые две величины';$('rohm').textContent=msg;let p=null;if(u!==null&&i!==null)p=u*i;else if(i!==null&&r!==null)p=i*i*r;else if(u!==null&&r!==null&&r!==0)p=u*u/r;$('power').textContent='Мощность: '+(p===null?'—':p.toFixed(3)+' Вт')}
+function calcPt(){let r=val('ohms');out('rpt',r===null?null:(r-100)/.385,' °C')}
+['ma','lowl','highl'].forEach(id=>$(id).addEventListener('input',calcLoop));['v','lowv','highv'].forEach(id=>$(id).addEventListener('input',calcVolt));['u','i','r'].forEach(id=>$(id).addEventListener('input',calcOhm));$('ohms').addEventListener('input',calcPt);
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.tool').forEach(x=>x.classList.toggle('hidden',x.id!==b.dataset.tab))});
+function setLoop(x){$('ma').value=x;calcLoop();document.querySelector('[data-tab="loop"]').click()}
+function setPt(x){$('ohms').value=x;calcPt();document.querySelector('[data-tab="pt"]').click()}
+calcLoop();calcVolt();calcOhm();calcPt();
+</script>
+</body></html>
