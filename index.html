@@ -1,78 +1,151 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ru">
 <head>
-<meta charset="UTF-8">
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#101713">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="КИПиА Tool">
-<title>КИПиА Tool</title>
+<meta name="theme-color" content="#101820">
+<title>КИПиА — инженерный калькулятор</title>
 <style>
-:root{--bg:#0b100e;--panel:#151d19;--panel2:#1b2620;--text:#eef6ef;--muted:#91a398;--green:#65e69a;--orange:#ffb454;--line:#29372e}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);min-height:100vh}
-.wrap{max-width:720px;margin:auto;padding:18px 16px 35px}.top{display:flex;align-items:center;gap:12px;margin:6px 0 20px}.logo{width:46px;height:46px;border-radius:14px;background:#1e3a2a;display:grid;place-items:center;color:var(--green);font-size:23px}.brand{font-size:12px;letter-spacing:1.6px;color:var(--green);font-weight:800}.heading{font-size:25px;font-weight:800;margin-top:3px}.version{margin-left:auto;color:var(--muted);font-size:12px}
-.hero{background:linear-gradient(135deg,#18251d,#111814);border:1px solid var(--line);border-radius:20px;padding:18px;margin-bottom:16px}.hero p{margin:8px 0 0;color:var(--muted);font-size:14px;line-height:1.45}
-.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:14px 0 16px}.tab{border:1px solid var(--line);background:var(--panel);color:var(--muted);padding:11px 5px;border-radius:12px;font-size:12px;font-weight:700}.tab.active{background:#234331;border-color:#3e7954;color:var(--green)}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:17px;margin-bottom:13px}.card h2{font-size:17px;margin:0 0 14px}.field{margin:11px 0}.field label{display:block;color:var(--muted);font-size:12px;margin-bottom:7px}.field input,.field select{width:100%;border:1px solid #34463a;background:#0d1410;color:var(--text);border-radius:11px;padding:13px;font-size:17px;outline:none}.field input:focus{border-color:var(--green)}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.result{background:#10251a;border:1px solid #2e5b3e;border-radius:14px;padding:15px;margin-top:14px}.result .label{font-size:11px;color:#a6c5b0;text-transform:uppercase;letter-spacing:1px}.result .value{font-size:27px;font-weight:800;color:var(--green);margin-top:5px;overflow-wrap:anywhere}.small{color:var(--muted);font-size:12px;line-height:1.5;margin-top:10px}.button{width:100%;padding:13px;border:0;border-radius:12px;background:var(--green);color:#082012;font-size:15px;font-weight:800;margin-top:8px}.hidden{display:none}.links{display:grid;grid-template-columns:1fr 1fr;gap:9px}.quick{padding:14px;border:1px solid var(--line);background:var(--panel2);border-radius:13px;color:var(--text);text-align:left}.quick b{display:block;margin-bottom:5px}.quick span{font-size:12px;color:var(--muted)}footer{text-align:center;color:#607267;font-size:11px;padding:15px}
-@media(min-width:560px){.tabs{grid-template-columns:repeat(4,1fr)}}
+:root{--bg:#101820;--panel:#1a2631;--panel2:#22313e;--text:#edf4f8;--muted:#a9bac7;--accent:#39d0a2;--line:#354653;--warn:#ffc66d}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:env(safe-area-inset-top) 14px env(safe-area-inset-bottom);max-width:760px;margin:auto}
+header{padding:18px 4px 12px}h1{font-size:25px;margin:0 0 5px}header p{margin:0;color:var(--muted);font-size:13px}
+nav{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0 18px}
+nav button,.preset,button{border:1px solid var(--line);border-radius:11px;background:var(--panel2);color:var(--text);padding:12px 9px;font-weight:600}
+nav button.active{background:var(--accent);color:#08241b;border-color:var(--accent)}
+section{display:none;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px}section.active{display:block}
+h2{font-size:19px;margin:0 0 14px}.desc{color:var(--muted);font-size:13px;margin:-6px 0 14px}
+label{display:block;color:var(--muted);font-size:13px;margin:12px 0 6px}
+input,select{width:100%;background:#0d151c;border:1px solid var(--line);border-radius:10px;padding:12px;color:var(--text);font-size:17px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.result{margin-top:15px;background:#0d151c;border:1px solid #2e6556;border-radius:12px;padding:14px}.result small{color:var(--muted)}.value{font-size:25px;font-weight:700;color:var(--accent);margin:5px 0;overflow-wrap:anywhere}.sub{color:var(--muted);font-size:13px}
+.actions{display:flex;gap:8px;margin-top:12px}.actions button{flex:1}
+.note{font-size:12px;color:var(--muted);line-height:1.45;margin:14px 2px}.formula{font-family:ui-monospace,monospace;font-size:12px;color:var(--warn);overflow-wrap:anywhere}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:8px 0 20px}
 </style>
 </head>
 <body>
-<div class="wrap">
-<header class="top"><div class="logo">⌁</div><div><div class="brand">ENGINEERING TOOLKIT</div><div class="heading">КИПиА Tool</div></div><div class="version">v1.0</div></header>
-<section class="hero"><strong>Инженерные расчёты под рукой</strong><p>Быстрые калькуляторы сигналов, электрических параметров и температурных датчиков. Работает локально в браузере.</p></section>
-<div class="tabs">
-<button class="tab active" data-tab="loop">4–20 мА</button><button class="tab" data-tab="volt">0–10 В</button><button class="tab" data-tab="ohm">Закон Ома</button><button class="tab" data-tab="pt">Pt100</button>
-</div>
-<section id="loop" class="tool card">
-<h2>Пересчёт токового сигнала</h2>
-<div class="field"><label>Токовый сигнал, мА</label><input id="ma" type="number" step="any" value="12"></div>
-<div class="grid"><div class="field"><label>Нижний диапазон</label><input id="lowl" type="number" value="0"></div><div class="field"><label>Верхний диапазон</label><input id="highl" type="number" value="100"></div></div>
-<div class="result"><div class="label">Значение процесса</div><div class="value" id="rloop">50.00</div></div>
-<div class="small">Формула: PV = LRV + (мА − 4) / 16 × (URV − LRV). Например, 12 мА при диапазоне 0–100 соответствует 50%.</div>
+<header><h1>КИПиА · Инженерный калькулятор</h1><p>Практические расчёты для измерений, наладки и обслуживания</p></header>
+<nav>
+<button class="active" data-tab="ma">4–20 мА</button><button data-tab="volt">0–10 В</button><button data-tab="ohm">Электрика</button>
+<button data-tab="pt">Pt100</button><button data-tab="cal">Калибровка</button><button data-tab="units">Единицы</button>
+<button data-tab="pressure">Давление</button><button data-tab="tc">Термопары</button><button data-tab="level">Уровень</button><button data-tab="cable">Кабель</button>
+</nav>
+<section id="ma" class="active">
+<h2>Токовый сигнал 4–20 мА</h2><p class="desc">Пересчёт сигнала в физическую величину и обратно.</p>
+<div class="grid"><div><label>Нижний предел (LRV)</label><input id="maL" type="number" value="0"></div><div><label>Верхний предел (URV)</label><input id="maH" type="number" value="100"></div></div>
+<label>Измеренный ток, мА</label><input id="maI" type="number" value="12" step="any">
+<div class="result"><small>Физическая величина</small><div class="value" id="maOut">50</div><div class="sub" id="maPct">50 % диапазона</div></div>
+<label>Задать физическую величину — вычислить ток</label><input id="maX" type="number" value="50" step="any">
+<div class="result"><small>Расчётный ток</small><div class="value" id="maBack">12.00 мА</div></div>
+<p class="formula">X = LRV + (I − 4) / 16 × (URV − LRV)</p>
 </section>
-<section id="volt" class="tool card hidden">
-<h2>Пересчёт сигнала напряжения</h2>
-<div class="field"><label>Напряжение, В</label><input id="v" type="number" step="any" value="5"></div>
-<div class="grid"><div class="field"><label>Нижний диапазон</label><input id="lowv" type="number" value="0"></div><div class="field"><label>Верхний диапазон</label><input id="highv" type="number" value="100"></div></div>
-<div class="result"><div class="label">Значение процесса</div><div class="value" id="rvolt">50.00</div></div>
-<div class="small">Стандартный масштаб 0–10 В: PV = LRV + U / 10 × (URV − LRV).</div>
+<section id="volt">
+<h2>Сигнал напряжения 0–10 В</h2><p class="desc">Линейный пересчёт аналогового сигнала.</p>
+<div class="grid"><div><label>Нижний предел</label><input id="vL" type="number" value="0"></div><div><label>Верхний предел</label><input id="vH" type="number" value="100"></div></div>
+<label>Измеренное напряжение, В</label><input id="vIn" type="number" value="5" step="any">
+<div class="result"><small>Физическая величина</small><div class="value" id="vOut">50</div><div class="sub" id="vPct">50 % диапазона</div></div>
+<label>Задать физическую величину</label><input id="vX" type="number" value="50" step="any">
+<div class="result"><small>Расчётное напряжение</small><div class="value" id="vBack">5.00 В</div></div>
+<p class="formula">X = LRV + U / 10 × (URV − LRV)</p>
 </section>
-<section id="ohm" class="tool card hidden">
-<h2>Закон Ома и мощность</h2>
-<div class="small">Введи любые две величины — третья и мощность рассчитаются автоматически.</div>
-<div class="field"><label>Напряжение U, В</label><input id="u" type="number" step="any" placeholder="Например, 24"></div>
-<div class="field"><label>Ток I, А</label><input id="i" type="number" step="any" placeholder="Например, 0.5"></div>
-<div class="field"><label>Сопротивление R, Ом</label><input id="r" type="number" step="any" placeholder="Например, 48"></div>
-<div class="result"><div class="label">Расчёт</div><div class="value" id="rohm">Введи любые две величины</div><div class="small" id="power">Мощность: —</div></div>
+<section id="ohm">
+<h2>Закон Ома и мощность</h2><p class="desc">Введи любые два параметра — третий и мощность рассчитываются автоматически.</p>
+<div class="grid"><div><label>Напряжение U, В</label><input id="oU" type="number" placeholder="Вольты"></div><div><label>Ток I, А</label><input id="oI" type="number" placeholder="Амперы"></div><div><label>Сопротивление R, Ом</label><input id="oR" type="number" placeholder="Омы"></div><div><label>Мощность P, Вт</label><input id="oP" type="number" placeholder="Ватты"></div></div>
+<div class="result"><small>Результат / согласованные параметры</small><div class="value" id="oOut">Введите два значения</div><div class="sub" id="oDetails"></div></div>
+<p class="note">Для корректного расчёта вводи два независимых параметра. Ноль считается заданным значением, но деление на ноль не выполняется.</p>
 </section>
-<section id="pt" class="tool card hidden">
-<h2>Pt100 — ориентировочный пересчёт</h2>
-<div class="field"><label>Сопротивление, Ом</label><input id="ohms" type="number" step="any" value="100"></div>
-<div class="result"><div class="label">Температура</div><div class="value" id="rpt">0.00 °C</div></div>
-<div class="small">Упрощённая линейная модель: T ≈ (R − 100) / 0,385. Пригодна только для приблизительной оценки около 0…100 °C; точный расчёт требует формулы IEC 60751 и учёта схемы подключения.</div>
+<section id="pt">
+<h2>Термометр сопротивления Pt100</h2><p class="desc">IEC 60751, номинал 100 Ом при 0 °C. Расчёт по характеристике Callendar–Van Dusen.</p>
+<label>Сопротивление датчика, Ом</label><input id="ptR" type="number" value="138.5055" step="any">
+<div class="result"><small>Расчётная температура</small><div class="value" id="ptOut">100.00 °C</div><div class="sub" id="ptInfo">Допуск и схема подключения не учтены</div></div>
+<label>Температура, °C — вычислить сопротивление</label><input id="ptT" type="number" value="100" step="any">
+<div class="result"><small>Расчётное сопротивление</small><div class="value" id="ptBack">138.5055 Ом</div></div>
+<p class="formula">R(T)=R₀(1+AT+BT²), T≥0; ниже 0 °C используется член C(T−100)T³</p>
+<p class="note">Погрешность измерительного прибора, сопротивление проводов и класс допуска датчика не включены.</p>
 </section>
-<section class="card"><h2>Быстрые справочные значения</h2><div class="links">
-<button class="quick" onclick="setLoop(4)"><b>4 мА</b><span>0% диапазона</span></button>
-<button class="quick" onclick="setLoop(12)"><b>12 мА</b><span>50% диапазона</span></button>
-<button class="quick" onclick="setLoop(20)"><b>20 мА</b><span>100% диапазона</span></button>
-<button class="quick" onclick="setPt(138.5)"><b>138,5 Ом</b><span>Pt100 ≈ 100 °C</span></button>
-</div></section>
-<footer>КИПиА Tool • Справочные расчёты. Проверяй диапазоны и условия измерения перед работой.</footer>
-</div>
+<section id="cal">
+<h2>Калибровка / проверка диапазона</h2><p class="desc">Задай диапазон прибора и процент точки проверки.</p>
+<div class="grid"><div><label>LRV</label><input id="cL" type="number" value="0"></div><div><label>URV</label><input id="cH" type="number" value="100"></div></div>
+<label>Точка проверки, % диапазона</label><input id="cPct" type="number" value="25" step="any">
+<div class="result"><small>Физическое значение в точке</small><div class="value" id="cX">25</div><div class="sub" id="cSignal">Ожидаемый сигнал: 8.00 мА</div></div>
+<label>Ошибка показания, % диапазона</label><input id="cErr" type="number" value="0.5" step="any">
+<div class="result"><small>Допустимая / заданная ошибка в единицах</small><div class="value" id="cTol">±0.5</div><div class="sub">Симметричная ошибка от полного диапазона</div></div>
+<p class="note">Если спецификация указывает % от показания, а не % от диапазона, формула допуска будет другой.</p>
+</section>
+<section id="units">
+<h2>Перевод единиц давления</h2><p class="desc">Преобразование между распространёнными единицами давления.</p>
+<label>Значение</label><input id="uVal" type="number" value="1" step="any">
+<label>Из единицы</label><select id="uFrom"><option value="bar">bar</option><option value="kPa">kPa</option><option value="MPa">MPa</option><option value="psi">psi</option><option value="mmH2O">мм вод. ст.</option><option value="mmHg">мм рт. ст.</option></select>
+<label>В единицу</label><select id="uTo"><option value="kPa">kPa</option><option value="bar">bar</option><option value="MPa">MPa</option><option value="psi">psi</option><option value="mmH2O">мм вод. ст.</option><option value="mmHg">мм рт. ст.</option></select>
+<div class="result"><small>Результат</small><div class="value" id="uOut">100 kPa</div></div>
+<p class="note">Перевод абсолютных и избыточных давлений одинаков по разнице единиц, но отсчёт относительно вакуума/атмосферы нужно учитывать отдельно.</p>
+</section>
+
+<section id="pressure">
+<h2>Датчик давления</h2><p class="desc">Пересчёт 4–20 мА в давление и перевод единиц.</p>
+<div class="grid"><div><label>Нижний предел, бар</label><input id="pL" type="number" value="0"></div><div><label>Верхний предел, бар</label><input id="pH" type="number" value="10"></div></div>
+<label>Ток датчика, мА</label><input id="pI" type="number" value="12" step="any">
+<div class="result"><small>Расчётное давление</small><div class="value" id="pOut">5 бар</div><div class="sub" id="pKpa">500 kPa · 0.5 MPa</div></div>
+<label>Перевод рассчитанного давления в</label><select id="pUnit"><option value="bar">bar</option><option value="kPa">kPa</option><option value="MPa">MPa</option><option value="psi">psi</option></select>
+<div class="result"><small>Результат перевода</small><div class="value" id="pConv">5 bar</div></div>
+<p class="note">Учитывай, датчик измеряет абсолютное давление (bara), избыточное (barg) или дифференциальное давление (DP). Сам пересчёт 4–20 мА не определяет тип отсчёта.</p>
+</section>
+<section id="tc">
+<h2>Термопары · справочный блок</h2><p class="desc">Типы термопар, ориентировочные диапазоны и чувствительность. Это не точный конвертер ЭДС.</p>
+<label>Тип термопары</label><select id="tcType"><option value="K">K · NiCr–NiAl</option><option value="J">J · Fe–CuNi</option><option value="T">T · Cu–CuNi</option><option value="E">E · NiCr–CuNi</option><option value="N">N · NiCrSi–NiSi</option><option value="S">S · PtRh10–Pt</option><option value="R">R · PtRh13–Pt</option><option value="B">B · PtRh30–PtRh6</option></select>
+<div class="result"><small>Справочная информация</small><div class="value" id="tcRange">K: примерно −200…+1260 °C</div><div class="sub" id="tcSens">Чувствительность около 41 мкВ/°C вблизи комнатной температуры</div></div>
+<p class="note">Для точного пересчёта температуры и ЭДС используйте таблицы NIST/IEC для выбранного типа и учитывайте компенсацию холодного спая. Этот раздел пока справочный, не заменяет таблицу преобразования.</p>
+</section>
+<section id="level">
+<h2>Уровень и объём резервуара</h2><p class="desc">Линейный пересчёт уровня и геометрический объём прямоугольной ёмкости или вертикального цилиндра.</p>
+<div class="grid"><div><label>Нижний уровень, м</label><input id="lL" type="number" value="0"></div><div><label>Верхний уровень, м</label><input id="lH" type="number" value="5"></div></div>
+<label>Сигнал уровнемера, мА</label><input id="lI" type="number" value="12" step="any">
+<div class="result"><small>Расчётный уровень</small><div class="value" id="lOut">2.5 м</div><div class="sub" id="lPct">50 % диапазона</div></div>
+<h3>Объём прямоугольной ёмкости</h3>
+<div class="grid"><div><label>Длина, м</label><input id="lLen" type="number" value="2"></div><div><label>Ширина, м</label><input id="lWid" type="number" value="1.5"></div></div>
+<label>Высота заполнения, м</label><input id="lFill" type="number" value="2.5">
+<div class="result"><small>Объём</small><div class="value" id="lVol">7.5 м³</div><div class="sub" id="lLit">7500 литров</div></div>
+<p class="note">Формула объёма прямоугольной ёмкости: V = длина × ширина × высота заполнения. Для цилиндров, сфер и резервуаров с нестандартной геометрией нужна другая формула/градуировочная таблица.</p>
+</section>
+<section id="cable">
+<h2>Кабельная линия</h2><p class="desc">Оценка сопротивления медных жил и падения напряжения по двухпроводной линии.</p>
+<div class="grid"><div><label>Длина в одну сторону, м</label><input id="cbLen" type="number" value="100"></div><div><label>Сечение жилы, мм²</label><input id="cbS" type="number" value="1.5" step="any"></div></div>
+<label>Ток, А</label><input id="cbI" type="number" value="0.02" step="any">
+<label>Материал</label><select id="cbMat"><option value="0.0175">Медь (ρ = 0.0175 Ом·мм²/м)</option><option value="0.0282">Алюминий (ρ = 0.0282 Ом·мм²/м)</option></select>
+<div class="result"><small>Сопротивление петли (туда и обратно)</small><div class="value" id="cbR">2.33 Ом</div><div class="sub" id="cbDrop">Падение напряжения: 0.047 В</div></div>
+<p class="note">Расчёт для постоянного тока, одинакового сечения обеих жил и заданной длины в одну сторону. Не учитывает нагрев, контакты, экраны и реактивные составляющие.</p>
+</section>
+
+<footer>КИПиА Calc · расчёты локально в браузере · не заменяет документацию производителя</footer>
 <script>
-const $=id=>document.getElementById(id);
-function val(id){let x=parseFloat($(id).value);return Number.isFinite(x)?x:null}
-function out(id,x,s=''){ $(id).textContent=(x===null||!Number.isFinite(x))?'Проверь ввод':x.toFixed(2)+s }
-function calcLoop(){let m=val('ma'),a=val('lowl'),b=val('highl');out('rloop',m===null||a===null||b===null||b===a?null:a+(m-4)/16*(b-a))}
-function calcVolt(){let v=val('v'),a=val('lowv'),b=val('highv');out('rvolt',v===null||a===null||b===null||b===a?null:a+v/10*(b-a))}
-function calcOhm(){let u=val('u'),i=val('i'),r=val('r'),msg='';if(u!==null&&i!==null&&i!==0)msg='R = '+(u/i).toFixed(3)+' Ом';else if(u!==null&&r!==null&&r!==0)msg='I = '+(u/r).toFixed(4)+' А';else if(i!==null&&r!==null)msg='U = '+(i*r).toFixed(3)+' В';else msg='Введи любые две величины';$('rohm').textContent=msg;let p=null;if(u!==null&&i!==null)p=u*i;else if(i!==null&&r!==null)p=i*i*r;else if(u!==null&&r!==null&&r!==0)p=u*u/r;$('power').textContent='Мощность: '+(p===null?'—':p.toFixed(3)+' Вт')}
-function calcPt(){let r=val('ohms');out('rpt',r===null?null:(r-100)/.385,' °C')}
-['ma','lowl','highl'].forEach(id=>$(id).addEventListener('input',calcLoop));['v','lowv','highv'].forEach(id=>$(id).addEventListener('input',calcVolt));['u','i','r'].forEach(id=>$(id).addEventListener('input',calcOhm));$('ohms').addEventListener('input',calcPt);
-document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.tool').forEach(x=>x.classList.toggle('hidden',x.id!==b.dataset.tab))});
-function setLoop(x){$('ma').value=x;calcLoop();document.querySelector('[data-tab="loop"]').click()}
-function setPt(x){$('ohms').value=x;calcPt();document.querySelector('[data-tab="pt"]').click()}
-calcLoop();calcVolt();calcOhm();calcPt();
+const $=id=>document.getElementById(id), num=id=>parseFloat($(id).value), fmt=(x,d=3)=>Number.isFinite(x)?x.toLocaleString('ru-RU',{maximumFractionDigits:d}):'—';
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('section').forEach(s=>s.classList.toggle('active',s.id===b.dataset.tab));});
+function signal(prefix,scale){let l=num(prefix+'L'),h=num(prefix+'H'),s=num(prefix+(prefix==='ma'?'I':'In')),x=num(prefix+'X');let span=h-l;$(prefix+'Out').textContent=fmt(l+(s/scale)*(span));$(prefix+'Pct').textContent=fmt(s/scale*100,2)+' % диапазона';$(prefix+'Back').textContent=fmt(scale*(x-l)/span,2)+(prefix==='ma'?' мА':' В');}
+['maL','maH','maI','maX'].forEach(id=>$(id).addEventListener('input',()=>signal('ma',16)));
+['vL','vH','vIn','vX'].forEach(id=>$(id).addEventListener('input',()=>signal('v',10)));
+function ohm(){let vals=['oU','oI','oR','oP'].map(num),ids=['U','I','R','P'],given=vals.map((v,i)=>Number.isFinite(v)?i:-1).filter(i=>i>=0);if(given.length<2){$('oOut').textContent='Введите два значения';$('oDetails').textContent='';return}
+let U=vals[0],I=vals[1],R=vals[2],P=vals[3];try{if(given.includes(0)&&given.includes(1)){R=U/I;P=U*I}else if(given.includes(0)&&given.includes(2)){I=U/R;P=U*I}else if(given.includes(1)&&given.includes(2)){U=I*R;P=U*I}else if(given.includes(0)&&given.includes(3)){I=P/U;R=U/I}else if(given.includes(1)&&given.includes(3)){U=P/I;R=U/I}else if(given.includes(2)&&given.includes(3)){I=Math.sqrt(P/R);U=I*R}if([U,I,R,P].some(x=>!Number.isFinite(x))){$('oOut').textContent='Невозможно рассчитать';$('oDetails').textContent='Проверьте значения: деление на ноль или отрицательные параметры';return}$('oOut').textContent='U '+fmt(U)+' В · I '+fmt(I)+' А';$('oDetails').textContent='R '+fmt(R)+' Ом · P '+fmt(P)+' Вт';}catch(e){$('oOut').textContent='Ошибка ввода'}}
+['oU','oI','oR','oP'].forEach(id=>$(id).addEventListener('input',ohm));
+const R0=100,A=3.9083e-3,B=-5.775e-7,C=-4.183e-12;
+function ptR(t){return R0*(1+A*t+B*t*t+(t<0?C*(t-100)*t*t*t:0))}
+function ptT(r){let lo=-200,hi=850;for(let i=0;i<100;i++){let mid=(lo+hi)/2;if(ptR(mid)<r)lo=mid;else hi=mid;}return (lo+hi)/2}
+$('ptR').oninput=()=>{$('ptOut').textContent=fmt(ptT(num('ptR')),2)+' °C'};
+$('ptT').oninput=()=>{$('ptBack').textContent=fmt(ptR(num('ptT')),4)+' Ом'};
+function cal(){let l=num('cL'),h=num('cH'),p=num('cPct'),e=num('cErr');$('cX').textContent=fmt(l+(h-l)*p/100);$('cSignal').textContent='Ожидаемый сигнал: '+fmt(4+16*p/100,2)+' мА';$('cTol').textContent='±'+fmt((h-l)*e/100)}
+['cL','cH','cPct','cErr'].forEach(id=>$(id).oninput=cal);
+const factors={bar:100,kPa:1,MPa:1000,psi:6.894757293,mmH2O:0.00980665,mmHg:0.133322368};
+function units(){$('uOut').textContent=fmt(num('uVal')*factors[$('uFrom').value]/factors[$('uTo').value],6)+' '+$('uTo').value}
+['uVal','uFrom','uTo'].forEach(id=>$(id).addEventListener('input',units));
+
+function pressure(){let l=num('pL'),h=num('pH'),i=num('pI'),x=l+(i-4)/16*(h-l);$('pOut').textContent=fmt(x,4)+' бар';$('pKpa').textContent=fmt(x*100,4)+' kPa · '+fmt(x/10,4)+' MPa';let f={bar:1,kPa:100,MPa:.1,psi:14.5037738};$('pConv').textContent=fmt(x*f[$('pUnit').value],5)+' '+$('pUnit').value}
+['pL','pH','pI','pUnit'].forEach(id=>$(id).addEventListener('input',pressure));
+const tcData={K:['−200…+1260 °C','≈41 мкВ/°C'],J:['−210…+1200 °C','≈55 мкВ/°C'],T:['−200…+400 °C','≈43 мкВ/°C'],E:['−200…+1000 °C','≈68 мкВ/°C'],N:['−200…+1300 °C','≈39 мкВ/°C'],S:['0…+1760 °C','≈10 мкВ/°C'],R:['0…+1760 °C','≈12 мкВ/°C'],B:['+600…+1820 °C','низкая чувствительность при низких температурах']};
+$('tcType').oninput=()=>{let d=tcData[$('tcType').value];$('tcRange').textContent=$('tcType').value+': '+d[0];$('tcSens').textContent='Справочная чувствительность: '+d[1]+' (ориентировочно)'};
+function level(){let x=num('lL')+(num('lI')-4)/16*(num('lH')-num('lL'));$('lOut').textContent=fmt(x,4)+' м';$('lPct').textContent=fmt((num('lI')-4)/16*100,2)+' % диапазона';let v=num('lLen')*num('lWid')*num('lFill');$('lVol').textContent=fmt(v,4)+' м³';$('lLit').textContent=fmt(v*1000,2)+' литров'}
+['lL','lH','lI','lLen','lWid','lFill'].forEach(id=>$(id).addEventListener('input',level));
+function cable(){let r=2*num('cbLen')*num('cbMat')/num('cbS'),d=r*num('cbI');$('cbR').textContent=fmt(r,4)+' Ом';$('cbDrop').textContent='Падение напряжения: '+fmt(d,4)+' В'}
+['cbLen','cbS','cbI','cbMat'].forEach(id=>$(id).addEventListener('input',cable));
+pressure();level();cable();
+
+signal('ma',16);signal('v',10);ptT(100);$('ptOut').textContent=fmt(ptT(138.5055),2)+' °C';$('ptBack').textContent=fmt(ptR(100),4)+' Ом';cal();units();
 </script>
 </body></html>
